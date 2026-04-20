@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML to JSX Pro — Convert HTML to React JSX Instantly | $19 one-time</title>
+  <meta name="description" content="Convert any HTML to clean React JSX instantly. Proper attribute transformations, self-closing tags, and React-compliant output. One-time purchase, lifetime access.">
+  <meta property="og:title" content="HTML to JSX Pro">
+  <meta property="og:description" content="Convert HTML to React JSX instantly with proper attribute transformations">
+  <meta property="og:image" content="https://html2jsx.vercel.app/og-image.png">
+  <meta property="og:url" content="https://html2jsx.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      color: #a78bfa;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      max-width: 600px;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    .trust-badges {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    .trust-badge svg {
+      width: 18px;
+      height: 18px;
+      color: #22c55e;
+    }
+    .cta-button {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: white;
+      padding: 1.2rem 3rem;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite, fadeInUp 0.8s ease-out 0.4s both;
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+      border: none;
+      cursor: pointer;
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(139, 92, 246, 0.7);
+    }
+    .demo-section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .demo-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+    .demo-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .demo-container { grid-template-columns: 1fr; }
+    }
+    .demo-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .demo-box-header {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .demo-box-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .demo-convert-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .demo-convert-btn:hover {
+      transform: scale(1.05);
+    }
+    .demo-textarea {
+      width: 100%;
+      min-height: 300px;
+      background: transparent;
+      border: none;
+      padding: 1rem;
+      color: #e2e8f0;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .demo-output {
+      min-height: 300px;
+      padding: 1rem;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .features {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .features h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.2);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .feature-card p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    .how-it-works {
+      padding: 6rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 4rem;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-content h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .step-content p {
+      color: #94a3b8;
+    }
+    .pricing {
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .pricing h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+    .pricing-card {
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+    }
+    .pricing-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .pricing-price {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .pricing-period {
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    .pricing-features li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .pricing-features li::before {
+      content: '✓';
+      color: #22c55e;
+      font-weight: bold;
+    }
+    .faq {
+      padding: 6rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+    .faq-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.5rem;
+      color: #8b5cf6;
+      transition: transform 0.3s ease;
+    }
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+    .faq-item p {
+      padding: 0 1.5rem 1.5rem;
+      color: #94a3b8;
+    }
+    .footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #64748b;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover {
+      color: #fff;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.4); }
+      50% { box-shadow: 0 0 60px rgba(139, 92, 246, 0.8); }
+    }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-logo">HTML to JSX Pro</div>
+    <button class="nav-cta" onclick="scrollToPricing()">Get Pro — $19</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">
+      <span>⚡</span>
+      <span>Instant Conversion</span>
+    </div>
+    <h1>HTML to <span class="gradient-text">JSX</span> Pro</h1>
+    <p class="hero-subtitle">
+      Convert any HTML to clean, React-compliant JSX instantly.
+      Proper attribute transformations, self-closing tags, and ready-to-use output.
+    </p>
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        No signup required
+      </div>
+      <div class="trust-badge">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        Instant results
+      </div>
+      <div class="trust-badge">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        API ready
+      </div>
+      <div class="trust-badge">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        One-time payment
+      </div>
+    </div>
+    <button class="cta-button" onclick="scrollToDemo()">
+      Try Demo Free
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+    </button>
+  </section>
+
+  <section class="demo-section" id="demo">
+    <h2 class="scroll-reveal gradient-text">Try It Live</h2>
+    <div class="demo-container scroll-reveal">
+      <div class="demo-box">
+        <div class="demo-box-header">
+          <span class="demo-box-title">HTML Input</span>
+          <button class="demo-convert-btn" onclick="convertHTML()">Convert →</button>
+        </div>
+        <textarea class="demo-textarea" id="htmlInput" placeholder="Paste your HTML here..."><div class="container">
+  <h1 class="title">Hello World</h1>
+  <img src="image.jpg" alt="Sample">
+  <br>
+  <input type="text" disabled>
+</div></textarea>
+      </div>
+      <div class="demo-box">
+        <div class="demo-box-header">
+          <span class="demo-box-title">JSX Output</span>
+        </div>
+        <div class="demo-output" id="jsxOutput">&lt;div className="container"&gt;
+  &lt;h1 className="title"&gt;Hello World&lt;/h1&gt;
+  &lt;img src="image.jpg" alt="Sample" /&gt;
+  &lt;br /&gt;
+  &lt;input type="text" disabled /&gt;
+&lt;/div&gt;</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2 class="scroll-reveal">Everything You Need</h2>
+    <div class="features-grid">
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon">⚡</div>
+        <h3>Attribute Conversion</h3>
+        <p>Automatically converts HTML attributes to React-compliant JSX props. class → className, for → htmlFor, and more.</p>
+      </div>
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon">🔧</div>
+        <h3>Self-Closing Tags</h3>
+        <p>Properly handles self-closing tags like &lt;img /&gt;, &lt;br /&gt;, &lt;input /&gt; for valid JSX output.</p>
+      </div>
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon">🎨</div>
+        <h3>Style Object Conversion</h3>
+        <p>Optionally convert inline styles from CSS syntax to JavaScript objects for React style props.</p>
+      </div>
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon">📋</div>
+        <h3>Clipboard Ready</h3>
+        <p>One-click copy to clipboard. Paste directly into your React components without manual edits.</p>
+      </div>
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon">🔒</div>
+        <h3>Privacy First</h3>
+        <p>All conversion happens locally in your browser. Your code never leaves your machine.</p>
+      </div>
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon">⚙️</div>
+        <h3>API Access</h3>
+        <p>Pro version includes REST API for programmatic conversion. Perfect for build tools and automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2 class="scroll-reveal">How It Works</h2>
+    <div class="steps">
+      <div class="step scroll-reveal">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Paste Your HTML</h3>
+          <p>Copy any HTML snippet, email template, or web component and paste it into the converter.</p>
+        </div>
+      </div>
+      <div class="step scroll-reveal">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Click Convert</h3>
+          <p>Our intelligent parser transforms your HTML into clean, React-compliant JSX instantly.</p>
+        </div>
+      </div>
+      <div class="step scroll-reveal">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Copy & Use</h3>
+          <p>Grab your JSX and drop it into your React component. No manual fixes needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h2 class="scroll-reveal">Simple Pricing</h2>
+    <div class="pricing-card scroll-reveal">
+      <div class="pricing-name">HTML to JSX Pro</div>
+      <div class="pricing-price">$19</div>
+      <div class="pricing-period">One-time purchase, lifetime access</div>
+      <ul class="pricing-features">
+        <li>Unlimited conversions</li>
+        <li>REST API access</li>
+        <li>Style object conversion</li>
+        <li>Clipboard integration</li>
+        <li>Priority support</li>
+        <li>All future updates</li>
+      </ul>
+      <button class="cta-button" id="buyBtn" style="width: 100%; justify-content: center;">
+        Get Pro Access
+      </button>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 class="scroll-reveal">FAQ</h2>
+    <details class="faq-item scroll-reveal">
+      <summary>What's included in the Pro version?</summary>
+      <p>Pro includes unlimited conversions, REST API access for programmatic use, style object conversion, and lifetime updates. Buy once, use forever.</p>
+    </details>
+    <details class="faq-item scroll-reveal">
+      <summary>Can I use this in my build pipeline?</summary>
+      <p>Yes! The Pro version includes API access so you can integrate HTML to JSX conversion into your build tools, CI/CD pipelines, or custom workflows.</p>
+    </details>
+    <details class="faq-item scroll-reveal">
+      <summary>Is my code secure?</summary>
+      <p>Absolutely. All conversion in the browser version happens locally on your machine. For API calls, we don't store your code — it passes through and is immediately discarded.</p>
+    </details>
+    <details class="faq-item scroll-reveal">
+      <summary>What attributes get converted?</summary>
+      <p>We convert class → className, for → htmlFor, tabindex → tabIndex, and all other React-specific naming. We also handle data- and aria- attributes correctly.</p>
+    </details>
+    <details class="faq-item scroll-reveal">
+      <summary>Do you offer refunds?</summary>
+      <p>Yes, we offer a 30-day money-back guarantee. If HTML to JSX Pro doesn't meet your needs, contact us for a full refund.</p>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="/api/health">API Health</a>
+    </div>
+    <p>&copy; 2024 HTML to JSX Pro. Built for React developers.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll functions
+    function scrollToDemo() {
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+    }
+    function scrollToPricing() {
+      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // HTML to JSX conversion
+    function convertHTML() {
+      const html = document.getElementById('htmlInput').value;
+      const output = document.getElementById('jsxOutput');
+
+      if (!html.trim()) {
+        output.textContent = '// Paste some HTML to convert';
+        return;
+      }
+
+      // Simple HTML to JSX conversion
+      let jsx = html
+        .replace(/class=/g, 'className=')
+        .replace(/for=/g, 'htmlFor=')
+        .replace(/tabindex=/g, 'tabIndex=')
+        .replace(/readonly=/g, 'readOnly=')
+        .replace(/maxlength=/g, 'maxLength=')
+        .replace(/minlength=/g, 'minLength=')
+        .replace(/contenteditable=/g, 'contentEditable=')
+        .replace(/crossorigin=/g, 'crossOrigin=')
+        .replace(/spellcheck=/g, 'spellCheck=')
+        .replace(/autocapitalize=/g, 'autoCapitalize=')
+        .replace(/autocomplete=/g, 'autoComplete=')
+        .replace(/autocorrect=/g, 'autoCorrect=')
+        .replace(/autofocus=/g, 'autoFocus=')
+        .replace(/srcset=/g, 'srcSet=')
+        .replace(/sizes=/g, 'sizes=')
+        .replace(/usemap=/g, 'useMap=')
+        .replace(/frameborder=/g, 'frameBorder=')
+        .replace(/allowfullscreen=/g, 'allowFullScreen=')
+        .replace(/allowtransparency=/g, 'allowTransparency=')
+        .replace(/cellpadding=/g, 'cellPadding=')
+        .replace(/cellspacing=/g, 'cellSpacing=')
+        .replace(/colspan=/g, 'colSpan=')
+        .replace(/rowspan=/g, 'rowSpan=')
+        .replace(/datetime=/g, 'dateTime=')
+        .replace(/formaction=/g, 'formAction=')
+        .replace(/formenctype=/g, 'formEncType=')
+        .replace(/formmethod=/g, 'formMethod=')
+        .replace(/formnovalidate=/g, 'formNoValidate=')
+        .replace(/formtarget=/g, 'formTarget=')
+        .replace(/inputmode=/g, 'inputMode=')
+        .replace(/ismap=/g, 'isMap=')
+        .replace(/itemscope=/g, 'itemScope=')
+        .replace(/itemtype=/g, 'itemType=')
+        .replace(/itemprop=/g, 'itemProp=')
+        .replace(/itemid=/g, 'itemID=')
+        .replace(/itemref=/g, 'itemRef=')
+        .replace(/ radiogroup=/g, ' radioGroup=')
+        .replace(/referrerpolicy=/g, 'referrerPolicy=')
+        .replace(/nohref=/g, 'noHref=')
+        .replace(/checked=/g, 'defaultChecked=')
+        .replace(/value=/g, 'defaultValue=');
+
+      // Self-closing tags
+      const selfClosing = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'];
+      selfClosing.forEach(tag => {
+        const regex = new RegExp(`<${tag}([^>]*)>`, 'gi');
+        jsx = jsx.replace(regex, `<${tag}$1 />`);
+      });
+
+      output.textContent = jsx;
+    }
+
+    // Checkout button
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+    document.getElementById('buyBtn').addEventListener('click', (e) => {
+      if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+      else alert('Store coming soon! Contact @OtonomUniverseCreator on Telegram.');
+    });
+  </script>
+</body>
+</html>

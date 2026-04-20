@@ -1,0 +1,17 @@
+{
+  "name": "HTML to JSX",
+  "slug": "html2jsx",
+  "tagline": "Convert HTML to React JSX instantly. Paste your HTML, get clean JSX code with proper attribute transformations.",
+  "description": "Convert HTML to React JSX instantly. Paste your HTML, get clean JSX code with proper attribute transformations.",
+  "price": "$19",
+  "features": [],
+  "tech_stack": "Vercel + Node.js",
+  "status": "building",
+  "vercel_url": null,
+  "github_url": null,
+  "lemonsqueezy_checkout_url": null,
+  "lemonsqueezy_product_id": null,
+  "webhook_url": null,
+  "created_cycle": null,
+  "deployed_cycle": null
+}
